@@ -1,1 +1,2 @@
-# Production-only backend dependencies will be listed here.
+# Production installs the application runtime only.
+-r base.txt
