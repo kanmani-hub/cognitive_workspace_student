@@ -1,1 +1,24 @@
-# Backend CI workflow placeholder.
+name: Backend CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/backend-setup
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  backend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements/development.txt
+      - name: Check Python syntax
+        run: python -m compileall -q backend/app
