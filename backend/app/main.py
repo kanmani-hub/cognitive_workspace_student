@@ -2,6 +2,7 @@
 
 from fastapi import FastAPI
 
+from app.api.router import api_router
 from app.core.config import settings
 
 
@@ -10,6 +11,7 @@ app = FastAPI(
     description=settings.api_description,
     version=settings.api_version,
 )
+app.include_router(api_router, prefix=settings.api_prefix)
 
 
 @app.get("/", tags=["health"], summary="API welcome")
